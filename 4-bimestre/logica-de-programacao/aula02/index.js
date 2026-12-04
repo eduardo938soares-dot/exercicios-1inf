@@ -1,14 +1,17 @@
 const prompt = require("prompt-sync")()
 
-const dias = Number(prompt("Quantos dias? "))
+let meta = 0
 
-let totalProduzido = 0
+do {
+  meta = Number(prompt("Meta de lotes (maior que 0): "))
+} while (isNaN(meta) || meta <= 0)
 
-for (let dia = 1; dia <= dias; dia++) {
-  const producao = Number(prompt(`Produção do dia ${dia}: `))
-  totalProduzido = totalProduzido + producao
-}
+let lotes = 0
 
-console.log(totalProduzido)
+do {
+  lotes = lotes + 1
+} while (lotes < meta)
 
-module.exports = totalProduzido
+console.log(lotes)
+
+module.exports = lotes
